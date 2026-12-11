@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>VetHisto: Veterinary Histology Lab</title>
 <meta name="description" content="Veterinary histology for preclinical students: slides, whole organs, quizzes and revision sheets, one body system at a time.">
-<meta name="theme-color" content="#6d4aff">
+<meta name="theme-color" content="#F2E9D8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f5f1ff;--card:rgba(255,255,255,.75);--bd:#ded6f5;--tx:#1b1530;--mu:#6a6388;--a1:#e0268a;--a2:#6d4aff;--a3:#0fb5a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0a16;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--tx:#f3f0ff;--mu:#aaa4c8;--a1:#ff4fa3;--a2:#8a6bff;--a3:#2ee6d6}}
-:root[data-theme="dark"]{--bg:#0c0a16;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.13);--tx:#f3f0ff;--mu:#aaa4c8;--a1:#ff4fa3;--a2:#8a6bff;--a3:#2ee6d6}
+:root{--bg:#F2E9D8;--card:rgba(250,246,238,.88);--bd:#D9CBB5;--tx:#263746;--mu:#65717A;--a1:#642D3D;--a2:#173B63;--a3:#167D83;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{background:var(--bg)}html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;color:var(--tx);font:15px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh;background:radial-gradient(800px 420px at 0 -5%,color-mix(in srgb,var(--a2) 32%,transparent),transparent),radial-gradient(600px 380px at 100% 0,color-mix(in srgb,var(--a1) 26%,transparent),transparent),var(--bg);background-attachment:fixed;background-color:var(--bg)}
+body{margin:0;color:var(--tx);font:15px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh;background:radial-gradient(800px 420px at 0 -5%,color-mix(in srgb,var(--a2) 13%,transparent),transparent),radial-gradient(600px 380px at 100% 0,color-mix(in srgb,var(--a1) 10%,transparent),transparent),var(--bg);background-attachment:fixed;background-color:var(--bg)}
 .w{max-width:620px;margin:0 auto;padding:14px}.hero{padding:8px 0 12px}.bdg{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--a3)}
 h1{font:800 30px/1.05 Georgia,serif;margin:4px 0 0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
 @keyframes sh{to{background-position:250% 0}}h2{font:700 20px Georgia,serif;margin:0}
@@ -19,7 +17,7 @@ h1{font:800 30px/1.05 Georgia,serif;margin:4px 0 0;background:linear-gradient(90
 .row{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
 .c{font:inherit;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:8px 14px;cursor:pointer}
 .c.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
-.s{border:2px solid transparent;border-radius:18px;overflow:hidden;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--a1),var(--a2),var(--a3)) border-box;box-shadow:0 10px 40px color-mix(in srgb,var(--a2) 30%,transparent)}.s svg{display:block;width:100%}
+.s{border:2px solid transparent;border-radius:18px;overflow:hidden;background:linear-gradient(#263746,#263746) padding-box,linear-gradient(135deg,var(--a1),var(--a2),var(--a3)) border-box;box-shadow:0 10px 40px color-mix(in srgb,var(--a2) 30%,transparent)}.s svg{display:block;width:100%}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:12px;backdrop-filter:blur(10px);animation:up .4s both}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 .mu{color:var(--mu);font-size:13px}.k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--a3);margin:12px 0 2px;font-weight:800}
@@ -305,7 +303,7 @@ document.addEventListener('click',ev=>{const q=s=>ev.target.closest(s);let b;
  else if(b=q('[data-w]')){vw=b.dataset.w;draw()}else if(b=q('[data-go]')){si=+b.dataset.go;tab='s';oi=0;sel=null;top0=1;draw()}else if(b=q('[data-a]')){act(b.dataset.a)}
  else if(b=q('[data-org]')){oi=+b.dataset.org;tab='o';vw='s';sel=null;top0=1;draw()}
  else if(b=q('[data-uni]')){UN=UV[+b.dataset.uni];$('uq').value=UN;$('ul').innerHTML='';$('usel').textContent='✓ '+UN}
- else if(b=q('[data-qs]')){const i=+b.dataset.qs,sp=b.dataset.sp=='1',m=PG().m||{},all=ALL.map(x=>x[1]);tab='q';qz={scope:i,spot:sp,i:0,sc:0,q:mkq(i==-2?all.filter(o=>m[o[0]]>0):i<0?all:D[i][1],sp)};draw()}
+ else if(b=q('[data-qs]')){const i=+b.dataset.qs,sp=b.dataset.sp=='1',m=PG().m||{},all=ALL.map(x=>x[1]);tab='q';const qq=mkq(i==-2?all.filter(o=>m[o[0]]>0):i<0?all:D[i][1],sp);qz=qq.length?{scope:i,spot:sp,i:0,sc:0,q:qq}:null;draw()}
  else if(b=q('[data-qa]')){ans(+b.dataset.qa)}
  else if(b=q('[data-qn]')){qz.i++;quiz()}
  else if(b=q('[data-nv]')){oi=+b.dataset.nv;sel=null;top0=1;draw()}
